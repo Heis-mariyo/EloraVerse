@@ -86,6 +86,30 @@ describe('BookService', () => {
     expect(errorMessage).toContain('quota exceeded');
   });
 
+  it('identifies an invalid Google API key from the API error body', () => {
+    spyOn(console, 'error');
+    let errorMessage = '';
+    service.searchBooks('test').subscribe({
+      error: error => errorMessage = error.message
+    });
+
+    httpTestingController.expectOne('/runtime-config.json').flush({
+      googleBooksApiKey: 'test-key'
+    });
+    httpTestingController.expectOne(
+      request => request.url === 'https://www.googleapis.com/books/v1/volumes'
+    ).flush({
+      error: {
+        code: 400,
+        message: 'API key not valid. Please pass a valid API key.',
+        status: 'INVALID_ARGUMENT'
+      }
+    }, { status: 400, statusText: 'Bad Request' });
+
+    expect(errorMessage).toContain('Google Books rejected the API key');
+    expect(errorMessage).toContain('copied correctly');
+  });
+
   it('uses the configured key for a single-volume request', () => {
     const result: { book?: Book | null } = {};
     service.getBookById('volume-id').subscribe(book => result.book = book);

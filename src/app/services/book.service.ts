@@ -7,6 +7,10 @@ interface RuntimeConfig {
   googleBooksApiKey?: string;
 }
 
+interface GoogleBooksApiError {
+  message?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -77,7 +81,7 @@ export class BookService {
 
   private getErrorMessage(error: unknown): string {
     if (error instanceof HttpErrorResponse) {
-      return this.getHttpErrorMessage(error.status);
+      return this.getHttpErrorMessage(error);
     }
     if (error instanceof Error) {
       return error.message;
@@ -86,21 +90,47 @@ export class BookService {
     return 'Google Books request failed unexpectedly. Please try again later.';
   }
 
-  private getHttpErrorMessage(status: number): string {
+  private getHttpErrorMessage(error: HttpErrorResponse): string {
+    const status = error.status;
+    const googleError = this.getGoogleBooksApiError(error.error);
+
+    if (status === 400 && googleError?.message?.toLowerCase().includes('api key not valid')) {
+      return 'Google Books rejected the API key. Check that it was copied correctly, is active, and belongs to a project with Books API enabled.';
+    }
     if (status === 429) {
       return 'Google Books API quota exceeded. Check your Google Cloud project quota or request an increase.';
     }
     if (status === 403) {
-      return 'Google Books API access was denied. Check that the Books API is enabled and the key restrictions allow this website.';
+      return googleError?.message
+        ? `Google Books API access was denied: ${googleError.message} Check the API and website restrictions.`
+        : 'Google Books API access was denied. Check that the Books API is enabled and the key restrictions allow this website.';
     }
     if (status === 400) {
-      return 'Google Books rejected the request. Check the search terms and request parameters.';
+      return googleError?.message
+        ? `Google Books rejected the request: ${googleError.message}`
+        : 'Google Books rejected the request. Check the search terms and request parameters.';
     }
     if (status === 0) {
       return 'Could not connect to Google Books. Check your network connection and try again.';
     }
 
     return `Google Books request failed with HTTP ${status}. Please try again later.`;
+  }
+
+  private getGoogleBooksApiError(error: unknown): GoogleBooksApiError | undefined {
+    if (typeof error !== 'object' || error === null || !('error' in error)) {
+      return undefined;
+    }
+
+    const apiError = error.error;
+    if (typeof apiError !== 'object' || apiError === null) {
+      return undefined;
+    }
+
+    const message = 'message' in apiError && typeof apiError.message === 'string'
+      ? apiError.message
+      : undefined;
+    return { message };
   }
 
   private mapGoogleBooksToBooks(response: GoogleBooksResponse): Book[] {
