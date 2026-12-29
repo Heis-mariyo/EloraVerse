@@ -45,6 +45,9 @@
           <div class="book-card-content">
             <h3 class="book-card-title">{{ book.title }}</h3>
             <p class="book-card-author text-xs">{{ book.author }}</p>
+            <p *ngIf="book.isbn13 || book.isbn10" class="text-xs text-slate-500">
+              ISBN: {{ book.isbn13 || book.isbn10 }}
+            </p>
           </div>
         </div>
       </div>
@@ -52,8 +55,13 @@
 
     <!-- No Results State -->
     <div *ngIf="searchQuery && searchResults.length === 0 && !isLoading" class="text-center py-16 space-y-4">
-      <p class="text-xl text-slate-600">No books found.</p>
-      <p class="text-slate-500">Try a different keyword or explore popular categories.</p>
+      <ng-container *ngIf="errorMessage; else noResults">
+        <p class="text-xl text-rose-700">{{ errorMessage }}</p>
+      </ng-container>
+      <ng-template #noResults>
+        <p class="text-xl text-slate-600">No books found.</p>
+        <p class="text-slate-500">Try a different keyword or explore popular categories.</p>
+      </ng-template>
     </div>
 
     <!-- Empty State -->

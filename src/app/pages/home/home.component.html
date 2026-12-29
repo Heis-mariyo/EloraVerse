@@ -29,6 +29,10 @@
   <div *ngIf="isLoading" class="text-center py-12">
     <p class="text-slate-500">Loading books...</p>
   </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="text-center py-12">
+    <p class="text-rose-700">{{ errorMessage }}</p>
+  </div>
   
   <div *ngIf="!isLoading && trendingBooks.length > 0" class="scroll-container">
     <div *ngFor="let book of trendingBooks" class="book-card scroll-item group flex-shrink-0 w-48">

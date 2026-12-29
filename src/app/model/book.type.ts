@@ -11,6 +11,8 @@ export interface Book {
   categories?: string[];
   averageRating?: number;
   previewLink?: string;
+  isbn10?: string;
+  isbn13?: string;
 }
 
 export interface GoogleBooksResponse {
@@ -33,6 +35,10 @@ export interface GoogleBookVolume {
     pageCount?: number;
     categories?: string[];
     averageRating?: number;
+    industryIdentifiers?: {
+      type: string;
+      identifier: string;
+    }[];
     imageLinks?: {
       smallThumbnail?: string;
       thumbnail?: string;

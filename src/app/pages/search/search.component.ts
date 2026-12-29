@@ -16,6 +16,7 @@ export class SearchComponent implements OnInit {
   searchQuery = '';
   searchResults: Book[] = [];
   isLoading = false;
+  errorMessage = '';
   private searchSubject = new Subject<string>();
 
   ngOnInit(): void {
@@ -37,10 +38,13 @@ export class SearchComponent implements OnInit {
   private performSearch(query: string): void {
     if (query.length === 0) {
       this.searchResults = [];
+      this.errorMessage = '';
+      this.isLoading = false;
       return;
     }
 
     this.isLoading = true;
+    this.errorMessage = '';
     this.bookService.searchBooks(query, 20).subscribe({
       next: (books) => {
         this.searchResults = books;
@@ -49,6 +53,9 @@ export class SearchComponent implements OnInit {
       error: (error) => {
         console.error('Search error:', error);
         this.searchResults = [];
+        this.errorMessage = error instanceof Error
+          ? error.message
+          : 'Unable to search books right now. Please try again later.';
         this.isLoading = false;
       }
     });
