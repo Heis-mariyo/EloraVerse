@@ -30,7 +30,7 @@
     </a>
 
     <!-- Right Island: Text + Controls (Expanded) -->
-    <div class="pointer-events-auto h-12 flex-1 rounded-full bg-white/80 backdrop-blur-md shadow-lg border border-white/40 flex items-center justify-between px-2 pl-4">
+    <div class="pointer-events-auto h-12 flex-1 min-w-0 rounded-full bg-white/80 backdrop-blur-md shadow-lg border border-white/40 flex items-center justify-between px-2 pl-4">
       <!-- Elora Verse Text -->
       <span class="font-serif text-lg font-bold text-slate-900 tracking-tight truncate mr-2">Elora Verse</span>
 
@@ -50,7 +50,7 @@
   </div>
 
   <!-- Mobile Dropdown Menu (Floating below right island) -->
-  <div *ngIf="isMobileMenuOpen" class="pointer-events-auto md:hidden absolute top-20 right-4 w-64 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/50 animate-fade-in-down p-2 origin-top-right">
+  <div *ngIf="isMobileMenuOpen" class="pointer-events-auto md:hidden absolute top-20 right-4 w-64 max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/50 animate-fade-in-down p-2 origin-top-right">
     <nav class="flex flex-col space-y-1">
       <div class="px-4 py-2 border-b border-slate-100 mb-1">
         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Menu</span>

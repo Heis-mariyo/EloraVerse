@@ -24,17 +24,17 @@
   <div *ngIf="!isLoading" class="space-y-8">
     <!-- Results Header -->
     <div *ngIf="searchQuery && searchResults.length > 0" class="space-y-4">
-      <div class="flex justify-between items-center">
-        <h2 class="text-2xl font-semibold text-slate-900">Showing results for "{{ searchQuery }}"</h2>
-        <div class="space-x-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <h2 class="text-2xl font-semibold text-slate-900 min-w-0 break-words">Showing results for "{{ searchQuery }}"</h2>
+        <div class="flex items-center gap-4 flex-shrink-0">
           <button class="text-sm text-slate-600 hover:text-slate-900 transition-colors">Sort: Relevance</button>
           <button class="text-sm text-slate-600 hover:text-slate-900 transition-colors">Filter</button>
         </div>
       </div>
 
       <!-- Results Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-        <div *ngFor="let book of searchResults" class="book-card group">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6">
+        <div *ngFor="let book of searchResults" class="book-card group min-w-0">
           <div class="relative">
             <img *ngIf="book.coverUrl" [src]="book.coverUrl" [alt]="book.title" class="book-card-image bg-slate-200">
             <div *ngIf="!book.coverUrl" class="book-card-image bg-slate-200 flex items-center justify-center text-slate-400 text-xs">No Cover</div>

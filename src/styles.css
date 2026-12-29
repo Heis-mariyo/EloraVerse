@@ -46,7 +46,7 @@
 @layer components {
   /* Book Card Base Styles */
   .book-card {
-    @apply bg-white rounded-lg shadow-sm transition-all duration-300 cursor-pointer;
+    @apply bg-white rounded-lg shadow-sm transition-all duration-300 cursor-pointer min-w-0;
     @apply hover:scale-105 hover:shadow-xl overflow-hidden;
   }
 
@@ -55,16 +55,16 @@
   }
 
   .book-card-content {
-    @apply p-4 space-y-2;
+    @apply p-3 sm:p-4 space-y-2;
   }
 
   .book-card-title {
-    @apply text-lg font-semibold text-slate-900 line-clamp-2;
+    @apply text-base sm:text-lg font-semibold text-slate-900 line-clamp-2 break-words;
     font-family: 'Cormorant Garamond', serif;
   }
 
   .book-card-author {
-    @apply text-sm text-slate-600;
+    @apply text-sm text-slate-600 break-words;
   }
 
   .book-card-favorite {

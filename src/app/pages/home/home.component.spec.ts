@@ -27,4 +27,14 @@ describe('HomeComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('renders the 3D book ring carousel when trendingBooks are loaded', () => {
+    component.trendingBooks = [
+      { id: '1', title: 'Sample Book', authors: ['Jane Doe'], author: 'Jane Doe', coverUrl: 'https://example.com/cover.jpg' }
+    ];
+    component.isLoading = false;
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-book-ring-carousel')).not.toBeNull();
+  });
 });

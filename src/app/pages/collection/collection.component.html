@@ -17,15 +17,15 @@
 
   <!-- Collection Grid -->
   <div *ngIf="savedBooks.length > 0" class="space-y-6">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap justify-between items-center gap-2">
       <p class="text-slate-600">{{ savedBooks.length }} book{{ savedBooks.length !== 1 ? 's' : '' }} in your collection</p>
-      <div class="space-x-4">
+      <div class="flex items-center gap-4">
         <button class="text-sm text-slate-600 hover:text-slate-900 transition-colors">Sort by: Added</button>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-      <div *ngFor="let book of savedBooks" class="book-card group">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6">
+      <div *ngFor="let book of savedBooks" class="book-card group min-w-0">
         <div class="relative">
           <div class="book-card-image bg-slate-200"></div>
           <button class="book-card-favorite" (click)="removeFromCollection(book.id)">

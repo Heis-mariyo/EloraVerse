@@ -1,0 +1,96 @@
+<div
+  *ngIf="books.length > 0"
+  class="ring-carousel"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Trending Books 3D Ring"
+  tabindex="0"
+  (keydown)="onKeyDown($event)"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (focusin)="onFocusIn()"
+  (focusout)="onFocusOut($event)"
+>
+  <div
+    #stageRef
+    class="ring-stage"
+    [style.height.px]="metrics.stageHeight"
+    [style.perspective.px]="metrics.perspective"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
+    <div class="ring-floor-shadow" aria-hidden="true"></div>
+
+    <div class="ring-track" [class.is-dragging]="isDragging" [class.reduced-motion]="prefersReducedMotion">
+      <button
+        *ngFor="let book of books; let i = index; trackBy: trackByBookId"
+        type="button"
+        class="ring-card"
+        [class.is-active]="isActiveCard(i)"
+        [ngStyle]="getCardStyle(i)"
+        [attr.aria-label]="book.title + (book.author ? ' by ' + book.author : '')"
+        [attr.aria-current]="isActiveCard(i) ? 'true' : null"
+        [attr.tabindex]="isActiveCard(i) ? 0 : -1"
+        (click)="selectBook(i)"
+      >
+        <div class="ring-cover-frame">
+          <img
+            *ngIf="book.coverUrl; else noCover"
+            [src]="book.coverUrl"
+            [alt]="book.title"
+            class="ring-cover-image"
+            draggable="false"
+            loading="lazy"
+          />
+          <ng-template #noCover>
+            <div class="ring-cover-fallback">
+              <i class="fas fa-book-open text-2xl text-slate-400"></i>
+              <span class="text-xs text-slate-500 mt-2 px-2 text-center line-clamp-2">{{ book.title }}</span>
+            </div>
+          </ng-template>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="ring-footer">
+    <div class="ring-controls">
+      <button
+        type="button"
+        class="ring-nav-btn"
+        aria-label="Previous book"
+        (click)="prev()"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="ring-spotlight" *ngIf="activeBook as book" aria-live="polite">
+        <h3 class="ring-spotlight-title">{{ book.title }}</h3>
+        <p class="ring-spotlight-author">{{ book.author || 'Unknown Author' }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="ring-nav-btn"
+        aria-label="Next book"
+        (click)="next()"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="ring-dots" aria-label="Book position">
+      <button
+        *ngFor="let book of books; let i = index; trackBy: trackByBookId"
+        type="button"
+        class="ring-dot"
+        [class.is-active]="i === activeIndex"
+        [attr.aria-label]="'Show book ' + (i + 1) + ' of ' + books.length"
+        [attr.aria-current]="i === activeIndex ? 'true' : null"
+        (click)="selectBook(i)"
+      ></button>
+    </div>
+  </div>
+</div>
